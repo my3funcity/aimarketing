@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AI Marketing OS{% endblock %}
+{% block content %}
+<div class="shell">
+  <div class="eyebrow">{{ profile.industry.replace('_', ' ') | title }}</div>
+  <h1>{{ profile.business_name }}</h1>
+  <p class="lede">{{ profile.tagline or "Generate today's poster and get it live in one click." }}</p>
+
+  <div class="grid-2">
+    <!-- Left column: today's offer + generate -->
+    <div>
+      <div class="card">
+        <h2>Today's offer</h2>
+        <form method="POST" action="{{ url_for('dashboard.update_offer') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="text" name="offer_text" placeholder="e.g. 20% off this weekend"
+                 value="{{ profile.current_offer or '' }}">
+          <button type="submit" class="btn btn-ghost" style="margin-top:12px;">Save offer</button>
+        </form>
+
+        <hr class="divider">
+
+        <form method="POST" action="{{ url_for('dashboard.generate_now') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <input type="hidden" name="offer_text" value="{{ profile.current_offer or '' }}">
+          <button type="submit" class="btn btn-primary btn-block">Generate &amp; post now</button>
+        </form>
+        <p class="helper" style="margin-top:10px;">
+          {% if profile.auto_post_enabled %}
+            Auto-posting daily at {{ profile.post_time }}.
+          {% else %}
+            Auto-post is off — posters save as drafts until you enable it below.
+          {% endif %}
+        </p>
+      </div>
+
+      <div class="card section">
+        <h2>Schedule</h2>
+        <form method="POST" action="{{ url_for('dashboard.update_schedule') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label>
+            <input type="checkbox" name="auto_post_enabled" {% if profile.auto_post_enabled %}checked{% endif %}>
+            Auto-post every day
+          </label>
+          <label for="post_time">Post time</label>
+          <input type="text" id="post_time" name="post_time" value="{{ profile.post_time }}" placeholder="09:00">
+          <button type="submit" class="btn btn-ghost" style="margin-top:12px;">Save schedule</button>
+        </form>
+      </div>
+
+      <div class="card section">
+        <h2>Connected accounts</h2>
+        {% if accounts %}
+          {% for acct in accounts %}
+          <div class="account-row">
+            <div>
+              <strong>{{ acct.account_name or acct.platform | title }}</strong>
+              <div class="helper">{{ acct.platform | title }}</div>
+            </div>
+            <form method="POST" action="{{ url_for('dashboard.social_disconnect', account_id=acct.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button type="submit" class="btn btn-ghost">Disconnect</button>
+            </form>
+          </div>
+          {% endfor %}
+        {% else %}
+          <p class="helper">No accounts connected yet.</p>
+        {% endif %}
+        <a href="{{ url_for('dashboard.social_connect') }}" class="btn btn-ghost btn-block" style="margin-top:14px;">
+          Connect Facebook / Instagram
+        </a>
+      </div>
+    </div>
+
+    <!-- Right column: posts + reports -->
+    <div>
+      <div class="card">
+        <h2>Recent posts</h2>
+        {% if posts %}
+        <table>
+          <thead><tr><th>Poster</th><th>Status</th><th>Offer</th><th>Created</th></tr></thead>
+          <tbody>
+            {% for post in posts %}
+            <tr>
+              <td><img class="poster-thumb" src="{{ url_for('media_poster', filename=post.poster_path) }}" alt=""></td>
+              <td><span class="badge badge-{{ post.status }}">{{ post.status }}</span></td>
+              <td>{{ post.offer_text or "—" }}</td>
+              <td>{{ post.created_at.strftime('%d %b, %H:%M') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+        <p class="helper">No posters generated yet — hit "Generate &amp; post now" to make your first one.</p>
+        {% endif %}
+      </div>
+
+      <div class="card section">
+        <h2>Performance</h2>
+        {% if reports %}
+          <div class="stat-row">
+            <div class="stat">
+              <div class="num">{{ reports | sum(attribute='reach') }}</div>
+              <div class="label">Reach</div>
+            </div>
+            <div class="stat">
+              <div class="num">{{ reports | sum(attribute='likes') }}</div>
+              <div class="label">Likes</div>
+            </div>
+            <div class="stat">
+              <div class="num">{{ reports | sum(attribute='comments') }}</div>
+              <div class="label">Comments</div>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Date</th><th>Platform</th><th>Summary</th></tr></thead>
+            <tbody>
+              {% for r in reports %}
+              <tr>
+                <td>{{ r.report_date }}</td>
+                <td>{{ r.platform or "—" }}</td>
+                <td>{{ r.summary_text or "—" }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+        <p class="helper">Reports appear here after your first post goes out.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

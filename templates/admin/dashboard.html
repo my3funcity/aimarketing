@@ -1,0 +1,29 @@
+{% extends 'admin/master.html' %}
+{% block body %}
+<div style="padding:20px;">
+  <h2>AI Marketing OS — Admin</h2>
+  <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:16px;">
+    <div style="border:1px solid #ddd; border-radius:8px; padding:16px; min-width:160px;">
+      <div style="font-size:1.6rem; font-weight:700;">{{ stats.total_users }}</div>
+      <div style="color:#888;">Total users</div>
+    </div>
+    <div style="border:1px solid #ddd; border-radius:8px; padding:16px; min-width:160px;">
+      <div style="font-size:1.6rem; font-weight:700;">{{ stats.active_subscribers }}</div>
+      <div style="color:#888;">Active subscribers</div>
+    </div>
+    <div style="border:1px solid #ddd; border-radius:8px; padding:16px; min-width:160px;">
+      <div style="font-size:1.6rem; font-weight:700;">{{ stats.total_posts }}</div>
+      <div style="color:#888;">Total posts</div>
+    </div>
+    <div style="border:1px solid #ddd; border-radius:8px; padding:16px; min-width:160px;">
+      <div style="font-size:1.6rem; font-weight:700;">{{ stats.posted_today }}</div>
+      <div style="color:#888;">Posted (all-time status=posted)</div>
+    </div>
+    <div style="border:1px solid #ddd; border-radius:8px; padding:16px; min-width:160px;">
+      <div style="font-size:1.6rem; font-weight:700;">{{ stats.connected_accounts }}</div>
+      <div style="color:#888;">Connected social accounts</div>
+    </div>
+  </div>
+  <p style="margin-top:24px; color:#888;">Use the menu above to manage Users, Business Profiles, Social Accounts, Posts and Daily Reports.</p>
+</div>
+{% endblock %}

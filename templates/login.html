@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Log in — AI Marketing OS{% endblock %}
+{% block content %}
+<div class="shell-narrow">
+  <div class="card">
+    <div class="eyebrow">Welcome back</div>
+    <h1>Log in</h1>
+    <p class="lede">Pick up where you left off.</p>
+
+    <form method="POST" action="{{ url_for('auth.login') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required autofocus>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Log in</button>
+    </form>
+
+    <div class="split-auth">
+      New here? <a href="{{ url_for('auth.signup') }}">Create an account</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

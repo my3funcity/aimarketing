@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Set up your business — AI Marketing OS{% endblock %}
+{% block content %}
+<div class="shell-narrow">
+  <div class="card">
+    <div class="eyebrow">Step 1 of 2</div>
+    <h1>Tell us about your business</h1>
+    <p class="lede">This branding shows up on every poster we generate for you.</p>
+
+    <form method="POST" action="{{ url_for('onboarding.step2') }}" enctype="multipart/form-data">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="business_name">Business name</label>
+      <input type="text" id="business_name" name="business_name" required autofocus>
+
+      <label for="phone_number">Phone number</label>
+      <input type="tel" id="phone_number" name="phone_number" required>
+
+      <label for="industry">Industry</label>
+      <select id="industry" name="industry" required>
+        <option value="" disabled selected>Choose the closest match</option>
+        {% for ind in industries %}
+        <option value="{{ ind }}">{{ ind.replace('_', ' ') | title }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="tagline">Tagline <span class="helper">(optional)</span></label>
+      <input type="text" id="tagline" name="tagline" placeholder="e.g. Fresh since 1998">
+
+      <label for="logo">Logo <span class="helper">(optional, PNG or JPG)</span></label>
+      <input type="file" id="logo" name="logo" accept="image/png,image/jpeg">
+
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:22px;">Create my profile</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
