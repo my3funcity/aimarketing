@@ -1,0 +1,9 @@
+venv/
+__pycache__/
+*.pyc
+app.db
+.env
+static/posters/*.png
+static/uploads/*
+!static/posters/.gitkeep
+!static/uploads/.gitkeep
